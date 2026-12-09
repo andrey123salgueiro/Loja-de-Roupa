@@ -1,0 +1,6 @@
+{
+  "name": "NØR Studio",
+  "description": "Moda contemporânea, minimalismo, sofisticação e elegância. Template comercial desenvolvido pela 00Brother.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
