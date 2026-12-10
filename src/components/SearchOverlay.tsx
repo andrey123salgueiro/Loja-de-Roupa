@@ -129,23 +129,32 @@ export function SearchOverlay() {
                     key={product.id}
                     to={`/produto/${product.slug}`}
                     onClick={closeSearch}
-                    className="group flex flex-col"
+                    className="group flex min-w-0 flex-col"
                   >
                     <div className="aspect-[3/4] w-full overflow-hidden bg-brand-surface">
-                      <SafeImage
-                        src={product.images[0].src}
-                        alt={product.images[0].alt}
-                        objectPosition={product.images[0].objectPosition}
-                        scaleClass={product.images[0].scaleClass}
-                        className="transition-transform duration-300 group-hover:scale-105"
-                      />
+                      <div className="h-full w-full transition-transform duration-300 group-hover:scale-105">
+                        <SafeImage
+                          src={product.images[0].src}
+                          alt={product.images[0].alt}
+                          objectPosition={product.images[0].objectPosition}
+                          transformOrigin={product.images[0].transformOrigin}
+                          scaleClass={product.images[0].scaleClass}
+                        />
+                      </div>
                     </div>
                     <p className="mt-2.5 text-sm font-medium text-brand-ink">
                       {product.name}
                     </p>
-                    <p className="tabular-nums text-xs text-brand-muted">
-                      {formatBRL(product.price)}
-                    </p>
+                    <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="tabular-nums text-xs font-semibold text-brand-ink">
+                        {formatBRL(product.price)}
+                      </span>
+                      {product.compareAtPrice && (
+                        <span className="tabular-nums text-[11px] text-brand-muted line-through">
+                          {formatBRL(product.compareAtPrice)}
+                        </span>
+                      )}
+                    </div>
                   </Link>
                 ))}
               </div>

@@ -83,14 +83,16 @@ export function FavoritesPage() {
                 className="flex flex-col border border-black/10 bg-brand-bg"
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-surface">
-                  <Link to={`/produto/${product.slug}`} className="block h-full w-full">
-                    <SafeImage
-                      src={product.images[0].src}
-                      alt={product.images[0].alt}
-                      objectPosition={product.images[0].objectPosition}
-                      scaleClass={product.images[0].scaleClass}
-                      className="transition-transform duration-500 hover:scale-[1.03]"
-                    />
+                  <Link to={`/produto/${product.slug}`} className="group block h-full w-full">
+                    <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+                      <SafeImage
+                        src={product.images[0].src}
+                        alt={product.images[0].alt}
+                        objectPosition={product.images[0].objectPosition}
+                        transformOrigin={product.images[0].transformOrigin}
+                        scaleClass={product.images[0].scaleClass}
+                      />
+                    </div>
                   </Link>
                   <button
                     type="button"
@@ -113,8 +115,8 @@ export function FavoritesPage() {
                     >
                       {product.name}
                     </Link>
-                    <div className="mt-1.5 flex items-baseline gap-2">
-                      <span className="tabular-nums text-sm font-medium text-brand-ink">
+                    <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="tabular-nums text-sm font-semibold text-brand-ink">
                         {formatBRL(product.price)}
                       </span>
                       {product.compareAtPrice && (

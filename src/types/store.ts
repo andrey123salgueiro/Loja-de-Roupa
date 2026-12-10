@@ -6,6 +6,7 @@ export interface ProductImage {
   src: string;
   alt: string;
   objectPosition?: string;
+  transformOrigin?: string;
   scaleClass?: string;
 }
 

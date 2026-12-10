@@ -31,24 +31,26 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <article className="group flex flex-col">
+    <article className="group flex min-w-0 flex-col">
       {/* Image Frame */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-surface">
         <Link
           to={`/produto/${product.slug}`}
           className="block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
         >
-          <SafeImage
-            src={primaryImage.src}
-            alt={primaryImage.alt}
-            objectPosition={primaryImage.objectPosition}
-            scaleClass={primaryImage.scaleClass}
-            className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-          />
+          <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+            <SafeImage
+              src={primaryImage.src}
+              alt={primaryImage.alt}
+              objectPosition={primaryImage.objectPosition}
+              transformOrigin={primaryImage.transformOrigin}
+              scaleClass={primaryImage.scaleClass}
+            />
+          </div>
         </Link>
 
         {product.badge && (
-          <span className="pointer-events-none absolute top-3 left-3 bg-white/90 px-2 py-1 text-[10px] font-medium tracking-[0.14em] uppercase text-brand-ink">
+          <span className="pointer-events-none absolute top-2 left-2 bg-white/90 px-1.5 py-0.5 text-[9px] font-medium tracking-[0.1em] uppercase text-brand-ink sm:top-3 sm:left-3 sm:px-2 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
             {product.badge === 'PROMO' ? 'Promoção' : 'Novo'}
           </span>
         )}
@@ -62,7 +64,7 @@ export function ProductCard({ product }: ProductCardProps) {
               : `Adicionar ${product.name} aos favoritos`
           }
           aria-pressed={favorited}
-          className="absolute top-2 right-2 inline-flex h-10 w-10 items-center justify-center bg-white/85 text-brand-ink transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
+          className="absolute top-1.5 right-1.5 inline-flex h-9 w-9 items-center justify-center bg-white/85 text-brand-ink transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink sm:top-2 sm:right-2 sm:h-10 sm:w-10"
         >
           <Heart
             className="h-4 w-4"
@@ -72,10 +74,10 @@ export function ProductCard({ product }: ProductCardProps) {
         </button>
 
         {showSizePicker && (
-          <div className="absolute inset-x-3 bottom-3 border border-black/10 bg-white/95 p-3 backdrop-blur-sm">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium tracking-[0.1em] uppercase text-brand-muted">
-                Escolha o tamanho
+          <div className="absolute inset-x-2 bottom-2 border border-black/10 bg-white/95 p-2.5 backdrop-blur-sm sm:inset-x-3 sm:bottom-3 sm:p-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-medium tracking-[0.08em] uppercase text-brand-muted sm:text-[11px] sm:tracking-[0.1em]">
+                Tamanho
               </span>
               <button
                 type="button"
@@ -85,13 +87,13 @@ export function ProductCard({ product }: ProductCardProps) {
                 Fechar
               </button>
             </div>
-            <div className="mt-2 grid grid-cols-5 gap-1.5">
+            <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
               {product.sizes.map((size) => (
                 <button
                   key={size}
                   type="button"
                   onClick={() => handleSelectSize(size)}
-                  className="border border-black/15 py-1.5 text-xs font-medium text-brand-ink transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-white"
+                  className="min-h-8 border border-black/15 py-1.5 text-xs font-medium text-brand-ink transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-white"
                 >
                   {size}
                 </button>
@@ -102,22 +104,22 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Card Metadata */}
-      <div className="mt-3.5 flex flex-1 flex-col justify-between gap-2">
-        <div>
+      <div className="mt-3 flex min-w-0 flex-1 flex-col justify-between gap-2.5 sm:mt-3.5">
+        <div className="min-w-0">
           <p className="text-[11px] tracking-[0.12em] uppercase text-brand-muted">
             {product.categoryLabel}
           </p>
           <Link
             to={`/produto/${product.slug}`}
-            className="mt-1 block font-display text-[15px] font-medium text-brand-ink transition-colors hover:text-brand-muted"
+            className="mt-1 block font-display text-[15px] leading-snug font-medium text-brand-ink transition-colors hover:text-brand-muted"
           >
             {product.name}
           </Link>
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-0.5">
-          <div className="flex items-baseline gap-2">
-            <span className="tabular-nums text-sm font-medium text-brand-ink">
+        <div className="flex flex-col gap-2.5 pt-0.5 xl:flex-row xl:items-center xl:justify-between xl:gap-2">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="tabular-nums text-sm font-semibold text-brand-ink sm:text-[15px]">
               {formatBRL(product.price)}
             </span>
             {product.compareAtPrice && (
@@ -131,9 +133,9 @@ export function ProductCard({ product }: ProductCardProps) {
             type="button"
             onClick={handleQuickAddClick}
             aria-label={`Adicionar ${product.name} à sacola`}
-            className="inline-flex h-9 items-center gap-1.5 border border-black/15 px-3 text-[11px] font-medium tracking-[0.1em] uppercase text-brand-ink whitespace-nowrap shrink-0 transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
+            className="inline-flex h-10 w-full items-center justify-center gap-1.5 border border-black/15 px-3 text-[11px] font-medium tracking-[0.1em] uppercase text-brand-ink whitespace-nowrap transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink xl:h-9 xl:w-auto xl:shrink-0"
           >
-            <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.6} />
+            <ShoppingBag className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
             <span>Adicionar</span>
           </button>
         </div>

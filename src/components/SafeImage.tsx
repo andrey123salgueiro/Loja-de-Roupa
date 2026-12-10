@@ -6,6 +6,7 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   objectPosition?: string;
+  transformOrigin?: string;
   scaleClass?: string;
   loading?: 'lazy' | 'eager';
 }
@@ -15,6 +16,7 @@ export function SafeImage({
   alt,
   className = '',
   objectPosition = '50% 50%',
+  transformOrigin,
   scaleClass = '',
   loading = 'lazy',
 }: SafeImageProps) {
@@ -37,7 +39,7 @@ export function SafeImage({
   }
 
   return (
-    <div className="relative h-full w-full bg-brand-surface">
+    <div className="relative h-full w-full overflow-hidden bg-brand-surface">
       <img
         src={src}
         alt={alt}
@@ -46,7 +48,10 @@ export function SafeImage({
         referrerPolicy="no-referrer"
         onLoad={() => setIsLoaded(true)}
         onError={() => setHasError(true)}
-        style={{ objectPosition }}
+        style={{
+          objectPosition,
+          ...(transformOrigin ? { transformOrigin } : {}),
+        }}
         className={`h-full w-full object-cover transition-opacity duration-300 ${
           isLoaded ? 'opacity-100' : 'opacity-0'
         } ${scaleClass} ${className}`}

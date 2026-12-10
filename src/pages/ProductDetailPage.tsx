@@ -121,35 +121,43 @@ export function ProductDetailPage() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-            <div className="order-2 flex gap-3 sm:order-1 sm:col-span-2 sm:flex-col">
-              {product.images.map((img, idx) => (
-                <button
-                  key={`${product.id}-thumb-${idx}`}
-                  type="button"
-                  onClick={() => setSelectedImageIndex(idx)}
-                  aria-label={`Visualizar imagem ${idx + 1} de ${product.name}`}
-                  className={`aspect-[3/4] w-20 overflow-hidden border bg-brand-surface transition-colors sm:w-full ${
-                    selectedImageIndex === idx
-                      ? 'border-brand-ink'
-                      : 'border-transparent opacity-70 hover:opacity-100'
-                  }`}
-                >
-                  <SafeImage
-                    src={img.src}
-                    alt={img.alt}
-                    objectPosition={img.objectPosition}
-                    scaleClass={img.scaleClass}
-                  />
-                </button>
-              ))}
-            </div>
+            {product.images.length > 1 && (
+              <div className="order-2 flex gap-3 sm:order-1 sm:col-span-2 sm:flex-col">
+                {product.images.map((img, idx) => (
+                  <button
+                    key={`${product.id}-thumb-${idx}`}
+                    type="button"
+                    onClick={() => setSelectedImageIndex(idx)}
+                    aria-label={`Visualizar imagem ${idx + 1} de ${product.name}`}
+                    className={`aspect-[3/4] w-20 overflow-hidden border bg-brand-surface transition-colors sm:w-full ${
+                      selectedImageIndex === idx
+                        ? 'border-brand-ink'
+                        : 'border-transparent opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <SafeImage
+                      src={img.src}
+                      alt={img.alt}
+                      objectPosition={img.objectPosition}
+                      transformOrigin={img.transformOrigin}
+                      scaleClass={img.scaleClass}
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
-            <div className="order-1 aspect-[3/4] w-full overflow-hidden bg-brand-surface sm:order-2 sm:col-span-10">
+            <div
+              className={`order-1 aspect-[3/4] w-full overflow-hidden bg-brand-surface sm:order-2 ${
+                product.images.length > 1 ? 'sm:col-span-10' : 'sm:col-span-12'
+              }`}
+            >
               <SafeImage
                 src={activeImage.src}
                 alt={activeImage.alt}
                 loading="eager"
                 objectPosition={activeImage.objectPosition}
+                transformOrigin={activeImage.transformOrigin}
                 scaleClass={activeImage.scaleClass}
               />
             </div>
@@ -174,7 +182,7 @@ export function ProductDetailPage() {
               {product.name}
             </h1>
 
-            <div className="mt-3 flex items-baseline gap-3">
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="tabular-nums text-xl font-semibold text-brand-ink">
                 {formatBRL(product.price)}
               </span>

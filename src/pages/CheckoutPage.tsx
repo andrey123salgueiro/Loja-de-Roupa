@@ -455,6 +455,7 @@ export function CheckoutPage() {
                       src={item.image.src}
                       alt={item.image.alt}
                       objectPosition={item.image.objectPosition}
+                      transformOrigin={item.image.transformOrigin}
                       scaleClass={item.image.scaleClass}
                     />
                   </div>

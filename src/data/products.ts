@@ -17,12 +17,9 @@ export const PRODUCTS: Product[] = [
       {
         src: STORE_ASSETS.widelegTee,
         alt: 'Camiseta Essential branca em algodão pesado dobrada sobre pedra travertino',
-        objectPosition: '82% 22%',
-        scaleClass: 'scale-[1.28]',
-      },
-      {
-        src: STORE_ASSETS.masculinoShirt,
-        alt: 'Look editorial complementar com modelagem reta',
+        objectPosition: '50% 50%',
+        transformOrigin: '72% 28%',
+        scaleClass: 'scale-[1.85]',
       },
     ],
     description:
@@ -53,10 +50,6 @@ export const PRODUCTS: Product[] = [
         alt: 'Camisa Oversized off-white em algodão orgânico vestida em estúdio',
         objectPosition: '50% 20%',
       },
-      {
-        src: STORE_ASSETS.widelegTee,
-        alt: 'Textura e combinação minimalista em tons neutros',
-      },
     ],
     description:
       'Camisa de colarinho minimalista e ombros deslocados, pensada para transitar entre sobreposições casuais e alfaiataria desconstruída.',
@@ -85,11 +78,9 @@ export const PRODUCTS: Product[] = [
       {
         src: STORE_ASSETS.widelegTee,
         alt: 'Calça Wide Leg bege com pregas frontais em tecido de alfaiataria',
-        objectPosition: '28% 58%',
-      },
-      {
-        src: STORE_ASSETS.femininoDress,
-        alt: 'Proporção fluida em alfaiataria feminina',
+        objectPosition: '50% 50%',
+        transformOrigin: '30% 68%',
+        scaleClass: 'scale-[1.35]',
       },
     ],
     description:
@@ -120,11 +111,6 @@ export const PRODUCTS: Product[] = [
         alt: 'Jaqueta Minimal chumbo em lã estruturada com bolsos utilitários',
         objectPosition: '50% 45%',
       },
-      {
-        src: STORE_ASSETS.heroCampaign,
-        alt: 'Referência editorial de outerwear em espaço arquitetônico',
-        objectPosition: '36% 35%',
-      },
     ],
     description:
       'Jaqueta utilitária de corte arquitetônico em mescla de lã reciclada, com zíper metálico escovado e bolsos frontais de aba.',
@@ -153,12 +139,9 @@ export const PRODUCTS: Product[] = [
       {
         src: STORE_ASSETS.jacketHoodie,
         alt: 'Moletom Urban cinza mescla com capuz duplo estruturado',
-        objectPosition: '50% 18%',
-        scaleClass: 'scale-[1.22]',
-      },
-      {
-        src: STORE_ASSETS.masculinoShirt,
-        alt: 'Silhueta contemporânea urbana em tons neutros',
+        objectPosition: '50% 50%',
+        transformOrigin: '50% 22%',
+        scaleClass: 'scale-[1.45]',
       },
     ],
     description:
@@ -189,11 +172,6 @@ export const PRODUCTS: Product[] = [
         alt: 'Vestido Classic midi preto de corte limpo com caimento fluido',
         objectPosition: '50% 35%',
       },
-      {
-        src: STORE_ASSETS.heroCampaign,
-        alt: 'Estética minimalista feminina em alfaiataria',
-        objectPosition: '62% 35%',
-      },
     ],
     description:
       'Vestido midi de linha evasê sutil, decote careca elevado e caimento pesado que acompanha o movimento com elegância discreta.',
@@ -220,12 +198,9 @@ export const PRODUCTS: Product[] = [
       {
         src: STORE_ASSETS.acessoriosSet,
         alt: 'Bolsa Daily estruturada em couro preto fosco com alças de mão',
-        objectPosition: '18% 52%',
-        scaleClass: 'scale-[1.15]',
-      },
-      {
-        src: STORE_ASSETS.femininoDress,
-        alt: 'Combinação de acessórios minimalistas com alfaiataria',
+        objectPosition: '50% 50%',
+        transformOrigin: '24% 55%',
+        scaleClass: 'scale-[1.55]',
       },
     ],
     description:
@@ -255,12 +230,9 @@ export const PRODUCTS: Product[] = [
       {
         src: STORE_ASSETS.acessoriosSet,
         alt: 'Boné Signature em sarja de algodão escovado cor areia sobre pedra',
-        objectPosition: '85% 68%',
-        scaleClass: 'scale-[1.25]',
-      },
-      {
-        src: STORE_ASSETS.widelegTee,
-        alt: 'Composição de paleta areia e off-white',
+        objectPosition: '50% 50%',
+        transformOrigin: '86% 74%',
+        scaleClass: 'scale-[1.85]',
       },
     ],
     description:
@@ -288,12 +260,9 @@ export const PRODUCTS: Product[] = [
       {
         src: STORE_ASSETS.heroCampaign,
         alt: 'Trench Coat Atelier areia de comprimento longo em gabardine encorpada',
-        objectPosition: '62% 32%',
-        scaleClass: 'scale-[1.18]',
-      },
-      {
-        src: STORE_ASSETS.femininoDress,
-        alt: 'Composição de camadas neutras em estúdio',
+        objectPosition: '66% 50%',
+        transformOrigin: '50% 42%',
+        scaleClass: 'scale-[1.12]',
       },
     ],
     description:
@@ -323,12 +292,9 @@ export const PRODUCTS: Product[] = [
       {
         src: STORE_ASSETS.heroCampaign,
         alt: 'Sobretudo Monolith preto trespassado em lã italiana',
-        objectPosition: '36% 32%',
-        scaleClass: 'scale-[1.18]',
-      },
-      {
-        src: STORE_ASSETS.jacketHoodie,
-        alt: 'Textura de lã estruturada em acabamento fosco',
+        objectPosition: '26% 50%',
+        transformOrigin: '50% 42%',
+        scaleClass: 'scale-[1.12]',
       },
     ],
     description:

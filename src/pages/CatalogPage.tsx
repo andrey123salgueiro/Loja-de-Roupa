@@ -177,8 +177,8 @@ export function CatalogPage() {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 sm:w-64 sm:flex-none">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="relative w-full min-w-0 sm:w-64">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-brand-muted"
               strokeWidth={1.6}
@@ -193,13 +193,13 @@ export function CatalogPage() {
             />
           </div>
 
-          <label className="flex items-center gap-2">
+          <label className="flex min-w-0 flex-1 items-center sm:flex-none">
             <span className="sr-only">Ordenar por</span>
             <select
               aria-label="Ordenar produtos"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-10 border border-black/15 bg-brand-bg px-3 text-xs font-medium text-brand-ink focus:border-brand-ink focus:outline-none"
+              className="h-10 w-full border border-black/15 bg-brand-bg px-3 text-xs font-medium text-brand-ink focus:border-brand-ink focus:outline-none sm:w-auto"
             >
               <option value="featured">Ordenar: Destaques</option>
               <option value="newest">Ordenar: Novidades</option>
@@ -212,7 +212,7 @@ export function CatalogPage() {
             type="button"
             onClick={() => setShowMobileFilters((prev) => !prev)}
             aria-expanded={showMobileFilters}
-            className="inline-flex h-10 items-center gap-2 border border-black/15 px-3.5 text-xs font-medium uppercase tracking-[0.1em] text-brand-ink lg:hidden"
+            className="inline-flex h-10 shrink-0 items-center gap-2 border border-black/15 px-3.5 text-xs font-medium uppercase tracking-[0.1em] text-brand-ink lg:hidden"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.6} />
             Filtros
