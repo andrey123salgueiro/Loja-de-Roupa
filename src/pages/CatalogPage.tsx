@@ -13,22 +13,6 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import type { ProductCategory } from '../types/store';
 import { ProductCard } from '../components/ProductCard';
 
-const CATEGORY_OPTIONS: { value: 'all' | ProductCategory; label: string }[] = [
-  { value: 'all', label: 'Todos' },
-  { value: 'feminino', label: 'Feminino' },
-  { value: 'masculino', label: 'Masculino' },
-  { value: 'acessorios', label: 'Acessórios' },
-];
-
-const SIZE_OPTIONS = ['all', 'PP', 'P', 'M', 'G', 'GG', 'Único'] as const;
-
-const PRICE_OPTIONS: { value: PriceRange; label: string }[] = [
-  { value: 'all', label: 'Todas as faixas' },
-  { value: 'under-250', label: 'Até R$ 250' },
-  { value: '250-500', label: 'R$ 250 – R$ 500' },
-  { value: 'over-500', label: 'Acima de R$ 500' },
-];
-
 export function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -133,7 +117,7 @@ export function CatalogPage() {
 
       <div className="mt-6 flex flex-col gap-4 border-b border-black/10 pb-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          {CATEGORY_OPTIONS.map((opt) => {
+          {STORE_CONFIG.catalog.categoryFilters.map((opt) => {
             const active =
               selectedCategory === opt.value && selectedCollection === 'all';
             return (
@@ -248,7 +232,7 @@ export function CatalogPage() {
               Faixa de preço
             </h2>
             <div className="mt-3 space-y-2">
-              {PRICE_OPTIONS.map((option) => (
+              {STORE_CONFIG.catalog.priceRanges.map((option) => (
                 <label
                   key={option.value}
                   className="flex cursor-pointer items-center gap-2.5 text-sm text-brand-ink"
@@ -279,7 +263,7 @@ export function CatalogPage() {
               Tamanho
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">
-              {SIZE_OPTIONS.map((size) => {
+              {STORE_CONFIG.catalog.sizeFilters.map((size) => {
                 const active = selectedSize === size;
                 return (
                   <button

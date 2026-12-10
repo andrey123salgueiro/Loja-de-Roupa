@@ -6,7 +6,7 @@ Storefront editorial minimalista desenvolvido como template comercial reutilizá
 
 ## Tecnologias
 
-- **React 19** + **TypeScript**
+- **React 19** + **TypeScript** (`strict: true`)
 - **Vite 8**
 - **Tailwind CSS v4**
 - **React Router DOM v7**
@@ -17,76 +17,84 @@ Storefront editorial minimalista desenvolvido como template comercial reutilizá
 ## Estrutura do Projeto
 
 ```text
+public/
+└── favicon.svg           # Favicon SVG minimalista
 src/
-├── assets/images/        # Imagens editoriais e de catálogo
+├── assets/images/        # Imagens editoriais e de catálogo empacotadas via ES imports
 ├── components/           # Header, Footer, CartDrawer, SearchOverlay, ProductCard, SafeImage
 │   └── home/             # Seções modulares da página inicial
 ├── config/
-│   └── store.ts          # Configuração central da marca (cores, textos, contatos, links)
+│   └── store.ts          # Configuração central da marca (cores, textos, contatos, filtros, políticas)
 ├── context/
 │   └── StoreContext.tsx  # Estado global da sacola, favoritos e painéis
 ├── data/
 │   └── products.ts       # Base de dados dos produtos (separada da UI)
-├── hooks/                # Hooks reutilizáveis (título SEO, Escape, scroll lock)
+├── hooks/                # Hooks reutilizáveis (título SEO, Escape, scroll lock, foco em diálogos)
 ├── pages/                # Páginas (Home, Catálogo, Produto, Favoritos, Checkout, Sobre, Contato, Políticas)
-├── services/             # Persistência validada em localStorage e consultas de catálogo
+├── services/             # Persistência validada, catálogo e contratos de checkout
 ├── types/                # Tipagens TypeScript da loja
 └── utils/                # Formatação monetária e validações de entrada/URL
 ```
 
 ---
 
-## Como Personalizar para um Novo Cliente (00Brother)
+## Estratégia de Assets
 
-1. **Identidade, paleta, textos e contatos (`src/config/store.ts`)**:
-   - Altere `STORE_CONFIG.brand` (`name`, `wordmark`, `logoImageUrl`, `storageKeyPrefix`, `orderCodePrefix`, `copyright`).
-   - Ajuste `STORE_CONFIG.theme.colors` e `STORE_CONFIG.theme.fonts` (as variáveis CSS `--color-*` e `--font-*` são sincronizadas automaticamente na inicialização).
-   - Edite `STORE_CONFIG.contact`, `STORE_CONFIG.social`, `STORE_CONFIG.navigation`, `STORE_CONFIG.hero`, `STORE_CONFIG.editorial`, `STORE_CONFIG.benefits` e `STORE_CONFIG.policies`.
-2. **Catálogo de produtos (`src/data/products.ts`)**:
-   - Adicione, remova ou edite itens mantendo os campos tipados em `src/types/store.ts`.
-   - Defina `hasSizeVariations: true` para peças que exigem seleção obrigatória de tamanho.
-3. **Metadados e Favicon (`index.html` e `public/favicon.svg`)**:
-   - Atualize o `<title>` inicial, `<meta name="description">`, Open Graph e o SVG do favicon.
+- As imagens em `src/assets/images/` são importadas via **ES module imports** em `src/config/store.ts`, permitindo que o Vite gere nomes com hash (`dist/assets/*-[hash].jpg`) para cache imutável na Vercel.
+- O plugin auxiliar `copy-unbundled-src-assets` permanece em `vite.config.ts` apenas para preservar compatibilidade caso novos assets sejam referenciados por caminho direto durante o desenvolvimento.
 
 ---
 
-## Instalação e Execução Local
+## Como Personalizar para um Novo Cliente (00Brother)
+
+1. **Identidade, paleta, textos, filtros e políticas (`src/config/store.ts`)**:
+   - Altere `STORE_CONFIG.brand` (`name`, `wordmark`, `logoImageUrl`, `storageKeyPrefix`, `orderCodePrefix`, `copyright`).
+   - Ajuste `STORE_CONFIG.theme.colors` e `STORE_CONFIG.theme.fonts` (sincronizados automaticamente para `--color-*` e `--font-*`).
+   - Edite `STORE_CONFIG.contact`, `STORE_CONFIG.social`, `STORE_CONFIG.navigation`, `STORE_CONFIG.catalog`, `STORE_CONFIG.hero`, `STORE_CONFIG.editorial`, `STORE_CONFIG.benefits` e `STORE_CONFIG.policies`.
+2. **Catálogo de produtos (`src/data/products.ts`)**:
+   - Adicione, remova ou edite peças mantendo a tipagem em `src/types/store.ts`.
+   - Defina `hasSizeVariations: true` para itens que exigem escolha obrigatória de tamanho.
+3. **Metadados e Favicon (`index.html` e `public/favicon.svg`)**:
+   - Atualize `<title>`, `<meta name="description">`, Open Graph e o ícone em `public/favicon.svg`.
+
+---
+
+## Instalação, Testes e Build
 
 ```bash
+# Instalar dependências
 npm install
+
+# Rodar servidor de desenvolvimento (porta 3000)
 npm run dev
-```
 
-O servidor local será iniciado em `http://localhost:3000`.
-
-### Verificação e Build de Produção
-
-```bash
+# Verificar tipagem TypeScript (strict)
 npm run lint
+
+# Executar testes unitários dos serviços e validações
+bun test
+
+# Gerar build de produção (pasta dist/)
 npm run build
 ```
-
-A saída otimizada será gerada em `dist/`.
 
 ---
 
 ## Publicação na Vercel
 
-O projeto já inclui `vercel.json` com regra de rewrite para suportar rotas de Single Page Application (`/produtos`, `/produto/:slug`, `/favoritos`, `/checkout`, `/sobre`, `/contato`, `/institucional/:slug`).
+O repositório inclui `vercel.json` com rewrite para suportar rotas SPA (`/produtos`, `/produto/:slug`, `/favoritos`, `/checkout`, `/sobre`, `/contato`, `/institucional/:slug`).
 
-Configuração recomendada na Vercel:
-- **Framework Preset**: Vite
-- **Build Command**: `npm run build`
-- **Output Directory**: `dist`
+1. Envie o repositório para o GitHub.
+2. Importe o projeto na Vercel com:
+   - **Framework Preset**: `Vite`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+3. Não são necessárias variáveis de ambiente secretas para publicar esta versão frontend.
 
 ---
 
-## Observações de Segurança e Próximas Integrações
+## Segurança e Próximas Integrações
 
-- **Versão atual (frontend estático)**: sacola, favoritos e inscrição demonstrativa de newsletter são persistidos apenas no navegador (`localStorage`), validados contra o catálogo de produtos para evitar inconsistências ou manipulação de preços.
-- **Checkout demonstrativo**: não coleta dados de cartão nem processa pagamentos reais.
-- **Integrações futuras que exigem backend**:
-  - Gateway de pagamento (Stripe, Pagar.me, Mercado Pago) com webhooks assinados no servidor.
-  - Autenticação real de usuários, histórico de pedidos e controle de estoque em banco de dados.
-  - Envio real de e-mails transacionais, newsletter e formulário de contato via API server-side.
-- **Variáveis de ambiente**: o arquivo `.env.example` documenta variáveis reservadas do ambiente de execução; nenhuma chave privada deve ser prefixada com `VITE_` ou exposta no bundle frontend.
+- **Persistência local segura**: sacola e favoritos em `localStorage` passam por validação de schema e reidratação contra `PRODUCTS` (`src/services/storage.ts`), descartando itens inválidos e mantendo preços sempre vinculados ao catálogo oficial.
+- **Checkout pré-integração**: o módulo `src/services/checkout.ts` define o contrato `PaymentGatewayAdapter` para futura conexão server-side (`/api/checkout`) com Stripe, Pagar.me ou Mercado Pago; esta versão não coleta dados financeiros nem conclui pagamentos reais.
+- **Integrações futuras que exigem backend**: processamento de pagamentos com webhooks assinados, autenticação de clientes, estoque em banco de dados e disparo real de e-mails.

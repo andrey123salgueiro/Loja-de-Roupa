@@ -7,16 +7,19 @@ import { formatBRL } from '../utils/format';
 import { useStore } from '../context/StoreContext';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { SafeImage } from './SafeImage';
 
 export function SearchOverlay() {
   const navigate = useNavigate();
   const { isSearchOpen, closeSearch } = useStore();
   const [query, setQuery] = useState('');
+  const overlayRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEscapeKey(isSearchOpen, closeSearch);
   useBodyScrollLock(isSearchOpen);
+  useDialogFocus(isSearchOpen, overlayRef, false);
 
   useEffect(() => {
     if (isSearchOpen) {
@@ -59,7 +62,10 @@ export function SearchOverlay() {
         onClick={closeSearch}
       />
 
-      <div className="relative z-10 border-b border-black/10 bg-brand-bg px-4 py-6 sm:px-6 lg:px-10">
+      <div
+        ref={overlayRef}
+        className="relative z-10 border-b border-black/10 bg-brand-bg px-4 py-6 sm:px-6 lg:px-10"
+      >
         <div className="mx-auto max-w-[1200px]">
           <form
             onSubmit={handleSubmit}

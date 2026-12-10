@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -29,6 +29,7 @@ export function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [sizeError, setSizeError] = useState<string | null>(null);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const feedbackTimerRef = useRef<number | null>(null);
 
   useDocumentTitle(
     product ? product.name : 'Peça não encontrada',
@@ -46,6 +47,14 @@ export function ProductDetailPage() {
       setSelectedSize(null);
     }
   }, [slug, product]);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current !== null) {
+        window.clearTimeout(feedbackTimerRef.current);
+      }
+    };
+  }, []);
 
   if (!product) {
     return (
@@ -80,7 +89,13 @@ export function ProductDetailPage() {
     addToCart(product, sizeToUse, quantity, true);
     setSizeError(null);
     setAddedFeedback(true);
-    window.setTimeout(() => setAddedFeedback(false), 2000);
+
+    if (feedbackTimerRef.current !== null) {
+      window.clearTimeout(feedbackTimerRef.current);
+    }
+    feedbackTimerRef.current = window.setTimeout(() => {
+      setAddedFeedback(false);
+    }, 2000);
   };
 
   return (

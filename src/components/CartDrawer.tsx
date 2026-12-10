@@ -1,14 +1,18 @@
+import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { STORE_CONFIG } from '../config/store';
+import { calculateShippingSummary } from '../services/checkout';
 import { formatBRL } from '../utils/format';
 import { useStore } from '../context/StoreContext';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { SafeImage } from './SafeImage';
 
 export function CartDrawer() {
   const navigate = useNavigate();
+  const drawerRef = useRef<HTMLElement>(null);
   const {
     cart,
     isCartOpen,
@@ -22,19 +26,16 @@ export function CartDrawer() {
 
   useEscapeKey(isCartOpen, closeCart);
   useBodyScrollLock(isCartOpen);
+  useDialogFocus(isCartOpen, drawerRef, true);
 
   if (!isCartOpen) return null;
 
-  const threshold = STORE_CONFIG.shipping.freeShippingThreshold;
-  const remainingForFreeShipping = Math.max(0, threshold - cartSubtotal);
-  const freeShippingProgress = Math.min(100, (cartSubtotal / threshold) * 100);
-  const shippingCost =
-    cart.length === 0
-      ? 0
-      : remainingForFreeShipping === 0
-        ? 0
-        : STORE_CONFIG.shipping.standardPrice;
-  const total = cartSubtotal + shippingCost;
+  const shippingSummary = calculateShippingSummary(
+    cartSubtotal,
+    cartCount,
+    'standard',
+    STORE_CONFIG.shipping
+  );
 
   const handleCheckout = () => {
     closeCart();
@@ -53,8 +54,10 @@ export function CartDrawer() {
         onClick={closeCart}
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-brand-bg shadow-2xl">
-        {/* Drawer Header */}
+      <aside
+        ref={drawerRef}
+        className="relative z-10 flex h-full w-full max-w-md flex-col bg-brand-bg shadow-2xl"
+      >
         <div className="flex items-center justify-between border-b border-black/10 px-6 py-5">
           <div className="flex items-baseline gap-2">
             <h2 className="font-display text-base font-semibold tracking-[0.12em] uppercase text-brand-ink">
@@ -74,17 +77,16 @@ export function CartDrawer() {
           </button>
         </div>
 
-        {/* Shipping Notice */}
         {cart.length > 0 && (
           <div className="border-b border-black/10 bg-brand-surface px-6 py-3.5">
             <p className="text-xs text-brand-ink">
-              {remainingForFreeShipping === 0 ? (
+              {shippingSummary.remainingForFreeShipping === 0 ? (
                 'Você atingiu o valor para entrega padrão gratuita.'
               ) : (
                 <>
                   Faltam{' '}
                   <span className="tabular-nums font-medium">
-                    {formatBRL(remainingForFreeShipping)}
+                    {formatBRL(shippingSummary.remainingForFreeShipping)}
                   </span>{' '}
                   para entrega padrão gratuita.
                 </>
@@ -93,13 +95,12 @@ export function CartDrawer() {
             <div className="mt-2 h-1 w-full bg-black/10">
               <div
                 className="h-full bg-brand-ink transition-all duration-300"
-                style={{ width: `${freeShippingProgress}%` }}
+                style={{ width: `${shippingSummary.freeShippingProgress}%` }}
               />
             </div>
           </div>
         )}
 
-        {/* Drawer Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {cart.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
@@ -240,25 +241,28 @@ export function CartDrawer() {
           )}
         </div>
 
-        {/* Drawer Footer */}
         {cart.length > 0 && (
           <div className="border-t border-black/10 bg-brand-bg px-6 py-5">
             <div className="space-y-2 text-sm">
               <div className="flex items-center justify-between text-brand-muted">
                 <span>Subtotal</span>
                 <span className="tabular-nums text-brand-ink">
-                  {formatBRL(cartSubtotal)}
+                  {formatBRL(shippingSummary.subtotal)}
                 </span>
               </div>
               <div className="flex items-center justify-between text-brand-muted">
                 <span>Entrega estimada</span>
                 <span className="tabular-nums text-brand-ink">
-                  {shippingCost === 0 ? 'Grátis' : formatBRL(shippingCost)}
+                  {shippingSummary.shippingCost === 0
+                    ? 'Grátis'
+                    : formatBRL(shippingSummary.shippingCost)}
                 </span>
               </div>
               <div className="flex items-center justify-between border-t border-black/10 pt-3 text-base font-semibold text-brand-ink">
                 <span>Total estimado</span>
-                <span className="tabular-nums">{formatBRL(total)}</span>
+                <span className="tabular-nums">
+                  {formatBRL(shippingSummary.total)}
+                </span>
               </div>
             </div>
 

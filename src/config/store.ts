@@ -1,12 +1,18 @@
-import type { CategoryHighlight, NavItem, PolicyDocument } from '../types/store';
+import heroCampaignImg from '../assets/images/nor_hero_campaign_1796823378666.jpg';
+import femininoDressImg from '../assets/images/nor_cat_feminino_dress_1796823379975.jpg';
+import masculinoShirtImg from '../assets/images/nor_cat_masculino_shirt_1796823379077.jpg';
+import jacketHoodieImg from '../assets/images/nor_prod_jacket_hoodie_1796823380057.jpg';
+import widelegTeeImg from '../assets/images/nor_prod_wideleg_tee_1796823379222.jpg';
+import acessoriosSetImg from '../assets/images/nor_cat_acessorios_1796823380549.jpg';
+import type { CategoryHighlight, NavItem, PolicyDocument, ProductCategory } from '../types/store';
 
 export const STORE_ASSETS = {
-  heroCampaign: '/src/assets/images/nor_hero_campaign_1796823378666.jpg',
-  femininoDress: '/src/assets/images/nor_cat_feminino_dress_1796823379975.jpg',
-  masculinoShirt: '/src/assets/images/nor_cat_masculino_shirt_1796823379077.jpg',
-  jacketHoodie: '/src/assets/images/nor_prod_jacket_hoodie_1796823380057.jpg',
-  widelegTee: '/src/assets/images/nor_prod_wideleg_tee_1796823379222.jpg',
-  acessoriosSet: '/src/assets/images/nor_cat_acessorios_1796823380549.jpg',
+  heroCampaign: heroCampaignImg,
+  femininoDress: femininoDressImg,
+  masculinoShirt: masculinoShirtImg,
+  jacketHoodie: jacketHoodieImg,
+  widelegTee: widelegTeeImg,
+  acessoriosSet: acessoriosSetImg,
 } as const;
 
 export const STORE_CONFIG = {
@@ -64,6 +70,19 @@ export const STORE_CONFIG = {
   catalog: {
     eyebrow: 'NØR STUDIO · ACERVO',
     aboutNavLabel: 'Conheça a marca',
+    categoryFilters: [
+      { value: 'all', label: 'Todos' },
+      { value: 'feminino', label: 'Feminino' },
+      { value: 'masculino', label: 'Masculino' },
+      { value: 'acessorios', label: 'Acessórios' },
+    ] satisfies { value: 'all' | ProductCategory; label: string }[],
+    sizeFilters: ['all', 'PP', 'P', 'M', 'G', 'GG', 'Único'] as const,
+    priceRanges: [
+      { value: 'all', label: 'Todas as faixas' },
+      { value: 'under-250', label: 'Até R$ 250' },
+      { value: '250-500', label: 'De R$ 250,01 a R$ 500' },
+      { value: 'over-500', label: 'Acima de R$ 500' },
+    ] as const,
   },
 
   hero: {
@@ -74,7 +93,7 @@ export const STORE_CONFIG = {
     secondaryCta: { label: 'CONHEÇA A NØR', to: '/sobre' },
     image: {
       src: STORE_ASSETS.heroCampaign,
-      alt: 'Campanha editorial NØR Studio apresentando casacos minimalistas em espaço arquitetônico',
+      alt: 'Campanha editorial apresentando casacos minimalistas em espaço arquitetônico',
     },
   },
 
@@ -90,7 +109,7 @@ export const STORE_CONFIG = {
         to: '/produtos?categoria=feminino',
         image: {
           src: STORE_ASSETS.femininoDress,
-          alt: 'Categoria Feminino NØR Studio com vestido midi preto e blazer de linho bege',
+          alt: 'Categoria Feminino com vestido midi preto e blazer de linho bege',
         },
       },
       {
@@ -101,7 +120,7 @@ export const STORE_CONFIG = {
         to: '/produtos?categoria=masculino',
         image: {
           src: STORE_ASSETS.masculinoShirt,
-          alt: 'Categoria Masculino NØR Studio com camisa oversized off-white e calça de alfaiataria',
+          alt: 'Categoria Masculino com camisa oversized off-white e calça de alfaiataria',
         },
       },
       {
@@ -112,7 +131,7 @@ export const STORE_CONFIG = {
         to: '/produtos?categoria=acessorios',
         image: {
           src: STORE_ASSETS.acessoriosSet,
-          alt: 'Categoria Acessórios NØR Studio com bolsa estruturada preta e boné bege',
+          alt: 'Categoria Acessórios com bolsa estruturada preta e boné bege',
         },
       },
     ] satisfies CategoryHighlight[],
@@ -189,7 +208,7 @@ export const STORE_CONFIG = {
     eyebrow: 'AMBIENTE DEMONSTRATIVO DE PRÉ-INTEGRAÇÃO',
     title: 'REVISÃO DO PEDIDO',
     disclaimer:
-      'Esta tela representa a etapa de pré-checkout preparada pela equipe técnica para futura conexão com provedor de pagamentos. Nenhuma cobrança foi realizada e nenhum dado bancário foi solicitado.',
+      'Esta tela é uma pré-visualização demonstrativa preparada para futura conexão com gateway de pagamento e backend. Nenhum pedido é finalizado, nenhuma cobrança é efetuada e nenhum dado financeiro é solicitado.',
     paymentPlaceholder:
       'Espaço reservado para conexão com provedor de pagamentos (Pix, cartão ou checkout hospedado) na implantação comercial do cliente.',
   },
@@ -228,7 +247,7 @@ export const STORE_CONFIG = {
       sections: [
         {
           heading: '1. Coleta de informações',
-          body: 'Nesta versão demonstrativa da NØR Studio, preferências de sacola, favoritos e cadastros de newsletter permanecem armazenados exclusivamente no navegador do usuário via localStorage. Nenhuma informação é transmitida a servidores externos.',
+          body: 'Nesta versão demonstrativa, preferências de sacola, favoritos e cadastros de newsletter permanecem armazenados exclusivamente no navegador do usuário via localStorage. Nenhuma informação é transmitida a servidores externos.',
         },
         {
           heading: '2. Uso e personalização',

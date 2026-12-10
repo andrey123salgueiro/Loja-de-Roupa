@@ -40,7 +40,7 @@ export function filterAndSortProducts(
     }
     if (
       query.priceRange === '250-500' &&
-      (product.price < 250 || product.price > 500)
+      (product.price <= 250 || product.price > 500)
     ) {
       return false;
     }

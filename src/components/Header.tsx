@@ -1,13 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { STORE_CONFIG } from '../config/store';
 import { useStore } from '../context/StoreContext';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export function Header() {
   const { pathname, search } = useLocation();
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
   const {
     cartCount,
     favoritesCount,
@@ -24,6 +26,7 @@ export function Header() {
 
   useEscapeKey(isMobileMenuOpen, closeMobileMenu);
   useBodyScrollLock(isMobileMenuOpen);
+  useDialogFocus(isMobileMenuOpen, mobileDrawerRef, true);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -42,7 +45,6 @@ export function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-black/10 bg-brand-bg/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-10">
-          {/* Zone 1: Brand Mark */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
@@ -71,7 +73,6 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Zone 2: Primary Navigation */}
           <nav
             aria-label="Categorias principais"
             className="hidden lg:flex items-center gap-7"
@@ -95,7 +96,6 @@ export function Header() {
             })}
           </nav>
 
-          {/* Zone 3: Functional Storefront Actions */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
@@ -134,7 +134,6 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
         <div
           id="mobile-navigation-drawer"
@@ -147,7 +146,10 @@ export function Header() {
             className="fixed inset-0 bg-black/40 transition-opacity"
             onClick={closeMobileMenu}
           />
-          <div className="relative flex h-full w-full max-w-xs flex-col bg-brand-bg p-6 shadow-xl">
+          <div
+            ref={mobileDrawerRef}
+            className="relative flex h-full w-full max-w-xs flex-col bg-brand-bg p-6 shadow-xl"
+          >
             <div className="flex items-center justify-between border-b border-black/10 pb-4">
               <span className="font-display text-base font-semibold tracking-[0.18em] text-brand-ink">
                 {STORE_CONFIG.brand.wordmark}

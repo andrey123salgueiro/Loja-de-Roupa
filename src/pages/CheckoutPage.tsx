@@ -1,28 +1,23 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Info, Lock } from 'lucide-react';
+import { ArrowLeft, Info, Lock } from 'lucide-react';
 import { STORE_CONFIG } from '../config/store';
+import {
+  buildCheckoutDraftPayload,
+  calculateShippingSummary,
+  type CheckoutDraftPayload,
+  type DeliveryMethod,
+} from '../services/checkout';
 import { formatBRL, sanitizeSingleLine } from '../utils/format';
 import { isValidCep, isValidEmail, isValidPhone } from '../utils/validation';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useStore } from '../context/StoreContext';
 import { SafeImage } from '../components/SafeImage';
 
-type DeliveryMethod = 'standard' | 'express' | 'pickup';
-
-interface DemoOrderRecord {
-  code: string;
-  customerName: string;
-  customerEmail: string;
-  deliveryLabel: string;
-  total: number;
-  itemsCount: number;
-}
-
 export function CheckoutPage() {
   useDocumentTitle('Revisão do Pedido', 'Etapa demonstrativa de revisão de pedido.');
 
-  const { cart, cartSubtotal, clearCart } = useStore();
+  const { cart, cartCount, cartSubtotal, clearCart } = useStore();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -32,21 +27,16 @@ export function CheckoutPage() {
   const [cityState, setCityState] = useState('');
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('standard');
   const [formError, setFormError] = useState<string | null>(null);
-  const [demoOrder, setDemoOrder] = useState<DemoOrderRecord | null>(null);
+  const [draftPreview, setDraftPreview] = useState<CheckoutDraftPayload | null>(
+    null
+  );
 
-  const freeThreshold = STORE_CONFIG.shipping.freeShippingThreshold;
-  const standardFee =
-    cartSubtotal >= freeThreshold ? 0 : STORE_CONFIG.shipping.standardPrice;
-  const expressFee = STORE_CONFIG.shipping.expressPrice;
-
-  const shippingFee =
-    deliveryMethod === 'pickup'
-      ? 0
-      : deliveryMethod === 'express'
-        ? expressFee
-        : standardFee;
-
-  const total = cartSubtotal + shippingFee;
+  const shippingSummary = calculateShippingSummary(
+    cartSubtotal,
+    cartCount,
+    deliveryMethod,
+    STORE_CONFIG.shipping
+  );
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -59,7 +49,7 @@ export function CheckoutPage() {
 
     if (!cleanName || !cleanEmail || !cleanAddress || !cleanCity) {
       setFormError(
-        'Preencha os campos obrigatórios de contato e endereço para gerar o resumo demonstrativo.'
+        'Preencha os campos obrigatórios de contato e endereço para visualizar a revisão.'
       );
       return;
     }
@@ -79,85 +69,100 @@ export function CheckoutPage() {
       return;
     }
 
-    const deliveryLabel =
-      deliveryMethod === 'pickup'
-        ? 'Retirada em showroom demonstrativo'
-        : deliveryMethod === 'express'
-          ? 'Entrega expressa (estimativa demonstrativa)'
-          : 'Entrega padrão nacional';
-
-    const itemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
-    const code = `${STORE_CONFIG.brand.orderCodePrefix}-${Math.floor(
-      1000 + Math.random() * 9000
-    )}`;
+    const payload = buildCheckoutDraftPayload({
+      cart,
+      customer: {
+        name: cleanName,
+        email: cleanEmail,
+        phone: cleanPhone || undefined,
+        zipCode: cleanCep || undefined,
+        address: cleanAddress,
+        cityState: cleanCity,
+      },
+      deliveryMethod,
+      showroomLocation: STORE_CONFIG.contact.location,
+      rules: STORE_CONFIG.shipping,
+    });
 
     setFormError(null);
-    setDemoOrder({
-      code,
-      customerName: cleanName,
-      customerEmail: cleanEmail,
-      deliveryLabel,
-      total,
-      itemsCount,
-    });
-    clearCart();
+    setDraftPreview(payload);
   };
 
-  if (demoOrder) {
+  if (draftPreview) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="border border-black/15 bg-brand-surface p-8 sm:p-10">
           <div className="flex items-center gap-3 text-brand-ink">
-            <CheckCircle2 className="h-6 w-6 shrink-0" strokeWidth={1.6} />
+            <Info className="h-5 w-5 shrink-0" strokeWidth={1.6} />
             <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">
-              Resumo demonstrativo exibido apenas nesta sessão
+              Pré-visualização de checkout · Integração pendente
             </p>
           </div>
 
           <h1 className="mt-4 font-display text-2xl font-semibold text-brand-ink sm:text-3xl">
-            Resumo {demoOrder.code}
+            Dados prontos para envio ao gateway
           </h1>
 
           <p className="mt-3 text-sm leading-relaxed text-brand-muted">
-            {STORE_CONFIG.checkout.disclaimer}
+            {STORE_CONFIG.checkout.disclaimer} Sua sacola permanece preservada
+            até que um provedor de pagamentos seja conectado em produção.
           </p>
 
           <dl className="mt-6 space-y-2.5 border-y border-black/10 py-5 text-sm">
             <div className="flex justify-between gap-4">
               <dt className="text-brand-muted">Responsável</dt>
-              <dd className="font-medium text-brand-ink">{demoOrder.customerName}</dd>
+              <dd className="font-medium text-brand-ink">
+                {draftPreview.customer.name}
+              </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-brand-muted">E-mail</dt>
-              <dd className="text-brand-ink">{demoOrder.customerEmail}</dd>
+              <dd className="text-brand-ink">{draftPreview.customer.email}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-brand-muted">Modalidade</dt>
-              <dd className="text-brand-ink">{demoOrder.deliveryLabel}</dd>
+              <dt className="text-brand-muted">Entrega selecionada</dt>
+              <dd className="text-right text-brand-ink">
+                {draftPreview.deliveryLabel}
+              </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-brand-muted">Quantidade de peças</dt>
-              <dd className="tabular-nums text-brand-ink">{demoOrder.itemsCount}</dd>
+              <dd className="tabular-nums text-brand-ink">
+                {draftPreview.summary.itemsCount}
+              </dd>
             </div>
             <div className="flex justify-between gap-4 pt-2 font-semibold text-brand-ink">
-              <dt>Valor estimado</dt>
-              <dd className="tabular-nums">{formatBRL(demoOrder.total)}</dd>
+              <dt>Total estimado (pré-pagamento)</dt>
+              <dd className="tabular-nums">
+                {formatBRL(draftPreview.summary.estimatedTotal)}
+              </dd>
             </div>
           </dl>
 
           <div className="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => setDraftPreview(null)}
+              className="inline-flex items-center justify-center bg-brand-ink px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-white transition-colors hover:bg-black"
+            >
+              Editar dados
+            </button>
             <Link
               to="/produtos"
-              className="inline-flex items-center justify-center bg-brand-ink px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-white transition-colors hover:bg-black"
+              className="inline-flex items-center justify-center border border-black/20 bg-brand-bg px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-brand-ink transition-colors hover:border-brand-ink"
             >
               Continuar explorando
             </Link>
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center border border-black/20 bg-brand-bg px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-brand-ink transition-colors hover:border-brand-ink"
+            <button
+              type="button"
+              onClick={() => {
+                clearCart();
+                setDraftPreview(null);
+              }}
+              className="inline-flex items-center justify-center border border-black/15 px-5 py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-brand-muted transition-colors hover:text-brand-ink"
             >
-              Voltar ao início
-            </Link>
+              Esvaziar sacola
+            </button>
           </div>
         </div>
       </div>
@@ -355,7 +360,9 @@ export function CheckoutPage() {
                   </div>
                 </div>
                 <span className="tabular-nums text-sm font-medium text-brand-ink">
-                  {standardFee === 0 ? 'Grátis' : formatBRL(standardFee)}
+                  {shippingSummary.standardCost === 0
+                    ? 'Grátis'
+                    : formatBRL(shippingSummary.standardCost)}
                 </span>
               </label>
 
@@ -378,7 +385,7 @@ export function CheckoutPage() {
                   </div>
                 </div>
                 <span className="tabular-nums text-sm font-medium text-brand-ink">
-                  {formatBRL(expressFee)}
+                  {formatBRL(STORE_CONFIG.shipping.expressPrice)}
                 </span>
               </label>
 
@@ -427,7 +434,7 @@ export function CheckoutPage() {
             type="submit"
             className="flex h-13 w-full items-center justify-center bg-brand-ink px-6 text-xs font-medium tracking-[0.16em] uppercase text-white transition-colors hover:bg-black"
           >
-            GERAR RESUMO DEMONSTRATIVO DO PEDIDO
+            PRÉ-VISUALIZAR RESUMO DO CHECKOUT
           </button>
         </form>
 
@@ -468,18 +475,22 @@ export function CheckoutPage() {
               <div className="flex justify-between text-brand-muted">
                 <span>Subtotal</span>
                 <span className="tabular-nums text-brand-ink">
-                  {formatBRL(cartSubtotal)}
+                  {formatBRL(shippingSummary.subtotal)}
                 </span>
               </div>
               <div className="flex justify-between text-brand-muted">
                 <span>Entrega</span>
                 <span className="tabular-nums text-brand-ink">
-                  {shippingFee === 0 ? 'Grátis' : formatBRL(shippingFee)}
+                  {shippingSummary.shippingCost === 0
+                    ? 'Grátis'
+                    : formatBRL(shippingSummary.shippingCost)}
                 </span>
               </div>
               <div className="flex justify-between border-t border-black/10 pt-3 text-base font-semibold text-brand-ink">
                 <span>Total estimado</span>
-                <span className="tabular-nums">{formatBRL(total)}</span>
+                <span className="tabular-nums">
+                  {formatBRL(shippingSummary.total)}
+                </span>
               </div>
             </div>
           </div>

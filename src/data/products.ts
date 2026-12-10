@@ -22,7 +22,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.masculinoShirt,
-        alt: 'Look editorial complementar com modelagem reta NØR Studio',
+        alt: 'Look editorial complementar com modelagem reta',
       },
     ],
     description:
@@ -55,7 +55,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.widelegTee,
-        alt: 'Textura e combinação minimalista em tons neutros NØR Studio',
+        alt: 'Textura e combinação minimalista em tons neutros',
       },
     ],
     description:
@@ -89,7 +89,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.femininoDress,
-        alt: 'Proporção fluida em alfaiataria feminina NØR Studio',
+        alt: 'Proporção fluida em alfaiataria feminina',
       },
     ],
     description:
@@ -122,7 +122,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.heroCampaign,
-        alt: 'Referência editorial de outerwear NØR Studio',
+        alt: 'Referência editorial de outerwear em espaço arquitetônico',
         objectPosition: '36% 35%',
       },
     ],
@@ -158,7 +158,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.masculinoShirt,
-        alt: 'Silhueta contemporânea urbana NØR Studio',
+        alt: 'Silhueta contemporânea urbana em tons neutros',
       },
     ],
     description:
@@ -191,7 +191,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.heroCampaign,
-        alt: 'Estética minimalista feminina NØR Studio',
+        alt: 'Estética minimalista feminina em alfaiataria',
         objectPosition: '62% 35%',
       },
     ],
@@ -225,7 +225,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.femininoDress,
-        alt: 'Combinação de acessórios minimalistas com alfaiataria NØR Studio',
+        alt: 'Combinação de acessórios minimalistas com alfaiataria',
       },
     ],
     description:
@@ -260,7 +260,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.widelegTee,
-        alt: 'Paleta areia e off-white NØR Studio',
+        alt: 'Composição de paleta areia e off-white',
       },
     ],
     description:
@@ -293,7 +293,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.femininoDress,
-        alt: 'Composição de camadas neutras NØR Studio',
+        alt: 'Composição de camadas neutras em estúdio',
       },
     ],
     description:
@@ -328,7 +328,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: STORE_ASSETS.jacketHoodie,
-        alt: 'Textura de lã estruturada NØR Studio',
+        alt: 'Textura de lã estruturada em acabamento fosco',
       },
     ],
     description:
